@@ -38,6 +38,10 @@ In each run the triage agent calls the MCP tool once, hands off, and the special
 
 The per-run hashes are in [evidence/claims.json](lab/teardowns/01-openai-agents-sdk/evidence/claims.json) (claims and hashes only, no tokens).
 
+### Follow-up: one shared server object (Nov 29)
+
+A separate server object per agent isn't the only way. A shared `MCPServerStreamableHttp` whose `auth` object reads a `ContextVar` set in `tool_meta_resolver` sent each agent its own stand-in token: 5 of 5 sequential runs, and 0 mismatches in 300 parallel calls on one connection, on both `openai-agents` 0.24.0 and 0.26.0. It relies on two undocumented behaviours. Details, scripts and limits: [shared-server-auth/](lab/teardowns/01-openai-agents-sdk/shared-server-auth/).
+
 ## What this does not show
 
 - It does not test a live model.
